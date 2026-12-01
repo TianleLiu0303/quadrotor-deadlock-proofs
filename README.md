@@ -1,10 +1,53 @@
-# Lean proofs for the deadlock certificates
+# Geometric Deadlock Certificates and Verified Trajectory Recovery
+
+This repository accompanies *Geometric Deadlock Certificates and Verified
+Trajectory Recovery for Quadrotor Swarms*. It provides formal proofs and
+Python implementations of the certificate checks, continuous clearance
+verification, offset-passage search, and nonlinear tracking.
+
+| Location | Contents |
+| --- | --- |
+| Repository root | Lean proof project and an exact-arithmetic six-aircraft construction |
+| [`certificates/`](certificates/) | Straight-passage certificates, minimum hitting set, and Bernstein motion bounds |
+| [`offset_recovery/`](offset_recovery/) | Route-order certificates, staged refuge and parking search, and bounded-jerk recovery |
+| [`tracking/`](tracking/) | Six-degree-of-freedom tracker and reference replay interface |
+| [`examples/`](examples/) | Continuous-motion checks and a vector packing diagram |
+
+## Run the Python examples
+
+Use Python 3.12 and install the pinned dependencies in a virtual
+environment. From the repository root, run the following commands.
+
+```sh
+python -m pip install -r requirements.txt
+python verify_six_vs_four.py
+python -m certificates.demo
+python -m examples.check_motion
+python -m offset_recovery.demo
+python -m offset_recovery.motion_demo
+python tracking/demo.py
+```
+
+To render the four-aircraft packing diagram, install the plotting
+dependency and supply an output path.
+
+```sh
+python -m pip install -r examples/requirements.txt
+python examples/render_packing_geometry.py packing_geometry.pdf
+```
+
+The runnable examples generate their own layouts and trajectories.
+The tracking documentation describes the archived inputs needed to
+replay a manuscript run. The offset recovery documentation describes
+its trajectory generation and the backend interface.
+
+## Lean proof project
 
 The project pins Lean 4.36.0 and Mathlib v4.36.0 at commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The Lake manifest pins the transitive dependencies. The compiler and axiom-check output are in `verification.txt`.
 
 ## Reproduce the checks
 
-Install [Elan](https://github.com/leanprover/elan), extract the archive, and run the following commands from this directory.
+Install [Elan](https://github.com/leanprover/elan) and run the following commands from the repository root.
 
 ```sh
 lake exe cache get
