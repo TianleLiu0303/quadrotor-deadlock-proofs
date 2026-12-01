@@ -4,7 +4,7 @@ defaultTargets = ["DeadlockCertificates"]
 
 [[lean_lib]]
 name = "DeadlockCertificates"
-globs = ["DeadlockCertificates", "RouteExchangeCertificate", "OnlinePacking", "PortalTerminalCut", "AxialExchangeCertificate"]
+globs = ["DeadlockCertificates", "RouteExchangeCertificate", "OnlinePacking", "GeneralPacking", "PortalTerminalCut", "AxialExchangeCertificate"]
 
 [[require]]
 name = "mathlib"

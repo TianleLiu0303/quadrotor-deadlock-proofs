@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Mathlib v4.36.0, commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Standalone `lake build` with the pinned dependency cache: passed (2896 jobs).
+Standalone `lake build` with the pinned dependency cache: passed (2898 jobs).
 
 Lake check for RouteExchangeCertificate.lean
 'RouteExchangeCertificate.forcedRetreat' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -12,6 +12,14 @@ Lake check for OnlinePacking.lean
 'OnlinePacking.rankedEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OnlinePacking.noExit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OnlinePacking.fourAircraftBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lake check for GeneralPacking.lean
+'GeneralPacking.rankedBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralPacking.firstAdvanceBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+The six-aircraft certificate's strict numerical inequality also passes in Lean.
+
+Exact-arithmetic path check with Python (`python verify_six_vs_four.py`)
+All 15 four-aircraft subsets have nonretreating paths. The six-aircraft recovery has one retreater (23/20 d). The minimum squared pair distance is 2601/2500 d^2 for both sets of checks.
 
 Lake check for PortalTerminalCut.lean
 'PortalTerminalCut.noCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]

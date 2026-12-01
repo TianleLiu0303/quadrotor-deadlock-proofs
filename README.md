@@ -16,11 +16,12 @@ To print the axiom dependencies directly, run the following file checks after th
 ```sh
 lake env lean RouteExchangeCertificate.lean
 lake env lean OnlinePacking.lean
+lake env lean GeneralPacking.lean
 lake env lean PortalTerminalCut.lean
 lake env lean AxialExchangeCertificate.lean
 ```
 
-The checks reported only `propext`, `Classical.choice`, and `Quot.sound` for all nine declarations with `#print axioms` commands.
+The checks reported only `propext`, `Classical.choice`, and `Quot.sound` for all 11 declarations with `#print axioms` commands.
 
 ## What is formalized
 
@@ -28,10 +29,17 @@ The checks reported only `propext`, `Classical.choice`, and `Quot.sound` for all
 | --- | --- |
 | `RouteExchangeCertificate.lean` | `RouteExchangeCertificate.forcedRetreat` proves the route-order exchange obstruction for two continuous progress traces. |
 | `OnlinePacking.lean` | `OnlinePacking.fourAircraftBlocked` combines the lateral packing bound with a continuous first-boundary argument for the four-aircraft obstruction. |
+| `GeneralPacking.lean` | `GeneralPacking.firstAdvanceBlocked` gives the first-advance obstruction for any two equal-size rows. `GeneralPacking.rankedBounds` proves the transverse interval at each rank. |
 | `PortalTerminalCut.lean` | `PortalTerminalCut.noCrossing` proves the separator obstruction for a continuous trajectory. |
 | `AxialExchangeCertificate.lean` | `AxialExchangeCertificate.forcedRetreat` proves the straight-axis two-aircraft special case. |
 
 The Lean statements take the geometric and continuity hypotheses as explicit premises. The online implementation is responsible for establishing those premises for the map and aircraft under consideration. These files formalize the geometric certificate implications listed above. The trajectory optimizer, braking implementation, and experimental results are evaluated separately in the paper.
+
+## Six-aircraft example
+
+Run `python verify_six_vs_four.py` to check the six-aircraft certificate and explicit paths for individual subgroups. The program computes the exact minimum pair distance during each segment by minimizing a quadratic over the interval of a shared interpolation parameter. Each segment admits a rest-to-rest quintic time law, so the paths have continuous position, velocity, and acceleration. Arbitrary positive speed, acceleration, and jerk limits can be met by increasing the segment times.
+
+The six-aircraft certificate requires at least one retreat. The checked six-aircraft recovery retreats exactly one aircraft by $1.15d$. All 15 four-aircraft subsets have paths with nondecreasing axial progress and pair separation at least $1.02d$ throughout.
 
 ## Browser check
 
