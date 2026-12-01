@@ -1,0 +1,26 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib v4.36.0, commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Standalone `lake build` with the pinned dependency cache: passed (2896 jobs).
+
+Lake check for RouteExchangeCertificate.lean
+'RouteExchangeCertificate.forcedRetreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lake check for OnlinePacking.lean
+'OnlinePacking.firstBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlinePacking.rankRemains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlinePacking.orderedSideGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlinePacking.rankedEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlinePacking.noExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlinePacking.fourAircraftBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lake check for PortalTerminalCut.lean
+'PortalTerminalCut.noCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lake check for AxialExchangeCertificate.lean
+'AxialExchangeCertificate.forcedRetreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Lean Web Editor links (mathlib-stable)
+Project metadata reported v4.36.0 with Mathlib at the time of checking.
+Decoding all three URL fragments with the editor's LZ-String format recovered the matching source files after LF normalization.
+The three hyperlink annotations in a compiled LaTeX test document matched those URL targets byte for byte.
+A synthetic WebSocket request received HTTP 403 in the test environment. Kernel verification was run locally with the pinned toolchain above.
