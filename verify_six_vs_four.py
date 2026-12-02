@@ -1,13 +1,16 @@
-"""Check the six-aircraft certificate, recovery, and four-aircraft paths.
+"""Verify the quantitative Fig. 2 certificate and all four- and five-aircraft paths.
 
 Normalized distance d is one. All checks use rational arithmetic. Each
 phase linearly interpolates its endpoint configurations with a shared scalar
 progress. A rest-to-rest quintic time law traverses the same configurations.
+The four-aircraft paths, six-aircraft recovery and zero-allowance check follow
+quadrotor-deadlock-proofs/verify_six_vs_four.py (commit b241a3c).
 """
 
 import itertools
 import json
 from fractions import Fraction as Q
+from math import isqrt
 
 
 WIDTH = Q(21, 10)
@@ -74,6 +77,32 @@ def six_path(agents):
     return states
 
 
+def five_path(agents):
+    """Clear the lane opposite the missing aircraft, then pass both pairs."""
+    fleet = set(itertools.product(range(2), range(3)))
+    (missing,) = fleet.difference(agents)
+    side, free_lane = missing
+    opposite = 1 - side
+    states = [[(STARTS[c], LANES[r]) for c, r in agents]]
+
+    def move(*commands):
+        following = states[-1].copy()
+        for aircraft, x, lane in commands:
+            following[agents.index(aircraft)] = (x, LANES[lane])
+        states.append(following)
+
+    move(((opposite, free_lane), GOALS[opposite], free_lane))
+    paired_lanes = sorted((r for r in range(3) if r != free_lane),
+                          key=lambda r: abs(r - free_lane))
+    for lane in paired_lanes:
+        a, b = (side, lane), (opposite, lane)
+        move((a, STARTS[side], free_lane))
+        move((a, STAGING[side], free_lane), (b, GOALS[opposite], lane))
+        move((a, STAGING[side], lane))
+        move((a, GOALS[side], lane))
+    return states
+
+
 def squared_gap_at_closest_approach(a0, a1, b0, b1):
     offset = tuple(x - y for x, y in zip(a0, b0))
     final = tuple(x - y for x, y in zip(a1, b1))
@@ -100,6 +129,30 @@ def verify_path(agents, path, retreater=None):
     return minimum
 
 
+def packing_bound(h, delta):
+    """Enclose the dimensionless squared distance in Theorem 2 exactly."""
+    axial_gap = STARTS[1] - STARTS[0]
+    # Each group starts at one axial coordinate, so its initial span is zero.
+    spread = h + delta
+    assert min(GOALS[0] - STARTS[0], STARTS[1] - GOALS[1]) > h > 0
+    assert 2 * h <= axial_gap and 0 <= delta and spread < 1
+    assert all(a < b for a, b in zip(LANES, LANES[1:]))
+    beta_sq = 1 - spread**2
+    scale = 10**12
+    scaled = beta_sq * scale**2
+    beta_lo = Q(isqrt(scaled.numerator // scaled.denominator), scale)
+    beta_hi = beta_lo if beta_lo**2 == beta_sq else beta_lo + Q(1, scale)
+    assert 0 < beta_lo**2 <= beta_sq <= beta_hi**2
+    assert WIDTH >= 2 * beta_hi
+    axial_sq = (axial_gap + delta - h) ** 2
+    # On this interval the remaining nonnegative lateral width decreases
+    # with beta. The smaller beta therefore gives the upper distance bound.
+    lower = axial_sq + (WIDTH - 2 * beta_hi) ** 2
+    upper = axial_sq + (WIDTH - 2 * beta_lo) ** 2
+    assert lower <= upper < 1
+    return lower, upper
+
+
 def check():
     agents = list(itertools.product(range(2), range(3)))
     starts = [(STARTS[c], LANES[r]) for c, r in agents]
@@ -109,13 +162,12 @@ def check():
     )
     assert initial_gap_sq > 1
 
-    h = spread = Q(7, 25)
-    beta = Q(24, 25)
-    axial_gap = STARTS[1] - STARTS[0]
-    assert 2 * h <= axial_gap and spread < 1 and beta**2 == 1 - spread**2
-    assert WIDTH > 2 and WIDTH >= 2 * beta
-    certificate_squares = (axial_gap - h) ** 2 + (WIDTH - 2 * beta) ** 2
-    assert certificate_squares < 1
+    h = Q(7, 25)
+    lower_zero, upper_zero = packing_bound(h, Q(0))
+    assert lower_zero == upper_zero == Q(881, 1250)
+    delta = Q(1, 10)
+    lower_tenth, upper_tenth = packing_bound(h, delta)
+    assert Q(9089, 10000) < lower_tenth <= upper_tenth < Q(909, 1000)
 
     worst_gap_sq = initial_gap_sq
     counts = {1: 0, 2: 0, 3: 0}
@@ -123,18 +175,35 @@ def check():
         path = four_path(subgroup)
         counts[sum(c == 0 for c, _ in subgroup)] += 1
         worst_gap_sq = min(worst_gap_sq, verify_path(subgroup, path))
+    five_minimums = {}
+    for missing in agents:
+        subgroup = tuple(agent for agent in agents if agent != missing)
+        gap_sq = verify_path(subgroup, five_path(subgroup))
+        assert gap_sq == Q(51, 50)**2
+        side, rank = missing
+        label = ("F" if side == 0 else "R") + str(rank+1)
+        five_minimums[label] = str(Q(51, 50))
     recovery = six_path(agents)
     recovery_gap_sq = verify_path(agents, recovery, retreater=(1, 0))
     reverse_low = agents.index((1, 0))
     retreat = max(phase[reverse_low][0] - STARTS[1] for phase in recovery)
-    assert retreat > 0
+    assert retreat == Q(23, 20) > delta
+    assert sum(counts.values()) == 15
     return {
         "normalized_strip_width": str(WIDTH),
-        "six_aircraft_squared_bound": str(certificate_squares),
+        "normalized_retreat_allowance": str(delta),
+        "six_aircraft_squared_bound_at_allowance_decimal": round(float((lower_tenth+upper_tenth)/2), 9),
+        "six_aircraft_squared_bound_at_allowance_interval": [
+            str(lower_tenth), str(upper_tenth)
+        ],
         "six_aircraft_recovery_retreat": str(retreat),
         "six_aircraft_recovery_minimum_squared_separation": str(recovery_gap_sq),
         "four_aircraft_paths_by_forward_count": counts,
         "four_aircraft_paths_total": sum(counts.values()),
+        "four_aircraft_minimum_separation_d": float(worst_gap_sq)**0.5,
+        "five_aircraft_no_retreat_paths": len(five_minimums),
+        "five_aircraft_minimum_separation_d_by_removed_aircraft": five_minimums,
+        "zero_allowance_squared_bound": str(upper_zero),
         "minimum_squared_path_separation": str(worst_gap_sq),
         "minimum_transverse_margin": str(min(LANES[0], WIDTH - LANES[-1])),
     }

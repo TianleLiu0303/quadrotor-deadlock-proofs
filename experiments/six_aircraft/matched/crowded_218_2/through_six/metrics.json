@@ -1,0 +1,290 @@
+{
+  "case": "crowded_218_2",
+  "arm": "through_six",
+  "trigger": {
+    "reason": "certificate",
+    "tick": 26,
+    "witnesses": [
+      {
+        "kind": "packing",
+        "group_size": 3,
+        "aircraft": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "proved": true,
+        "axis": 0,
+        "signs": [
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        "axial_domain_m": [
+          -0.04242106263157883,
+          0.3299565317391305
+        ],
+        "bands_m": [
+          [
+            -0.04242105263157883,
+            0.10607894736842124
+          ],
+          [
+            -0.04242105263157883,
+            0.10607894736842124
+          ],
+          [
+            -0.04242105263157883,
+            0.10607894736842124
+          ],
+          [
+            0.1814565217391304,
+            0.3299565217391305
+          ],
+          [
+            0.1814565217391304,
+            0.3299565217391305
+          ],
+          [
+            0.1814565217391304,
+            0.3299565217391305
+          ]
+        ],
+        "transverse_m": [
+          -1.9999999994736442e-08,
+          0.5886000200000001
+        ],
+        "center_width_m": 0.5886000500000002,
+        "pair_separation_m": 0.27,
+        "min_initial_rank_gap_lower_m": 0.3723775643707093,
+        "max_initial_rank_gap_upper_m": 0.3723775843707093,
+        "same_direction_axial_span_upper_m": 0.14850001000000007,
+        "min_side_spacing_m": 0.22549442813540058,
+        "first_advance_bound_m": 0.14850000000000008,
+        "boundary_pair_max_m": 0.2627889379498185,
+        "max_rank_pair_axial_m": 0.2238775943707092,
+        "max_rank_pair_transverse_m": 0.137611203729199,
+        "initial_progress_m": [
+          -0.04242105263157883,
+          -0.04242105263157883,
+          -0.04242105263157883,
+          0.3299565217391305,
+          0.3299565217391305,
+          0.3299565217391305
+        ],
+        "retreat_budget_m": 0.0,
+        "verifiers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  "proof_at_trigger": {
+    "pairs_and_four": [],
+    "through_six": [
+      {
+        "kind": "packing",
+        "group_size": 3,
+        "aircraft": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "proved": true,
+        "axis": 0,
+        "signs": [
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        "axial_domain_m": [
+          -0.04242106263157883,
+          0.3299565317391305
+        ],
+        "bands_m": [
+          [
+            -0.04242105263157883,
+            0.10607894736842124
+          ],
+          [
+            -0.04242105263157883,
+            0.10607894736842124
+          ],
+          [
+            -0.04242105263157883,
+            0.10607894736842124
+          ],
+          [
+            0.1814565217391304,
+            0.3299565217391305
+          ],
+          [
+            0.1814565217391304,
+            0.3299565217391305
+          ],
+          [
+            0.1814565217391304,
+            0.3299565217391305
+          ]
+        ],
+        "transverse_m": [
+          -1.9999999994736442e-08,
+          0.5886000200000001
+        ],
+        "center_width_m": 0.5886000500000002,
+        "pair_separation_m": 0.27,
+        "min_initial_rank_gap_lower_m": 0.3723775643707093,
+        "max_initial_rank_gap_upper_m": 0.3723775843707093,
+        "same_direction_axial_span_upper_m": 0.14850001000000007,
+        "min_side_spacing_m": 0.22549442813540058,
+        "first_advance_bound_m": 0.14850000000000008,
+        "boundary_pair_max_m": 0.2627889379498185,
+        "max_rank_pair_axial_m": 0.2238775943707092,
+        "max_rank_pair_transverse_m": 0.137611203729199,
+        "initial_progress_m": [
+          -0.04242105263157883,
+          -0.04242105263157883,
+          -0.04242105263157883,
+          0.3299565217391305,
+          0.3299565217391305,
+          0.3299565217391305
+        ],
+        "retreat_budget_m": 0.0,
+        "verifiers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  "trigger_phase": "nominal",
+  "trigger_speed_mps": 0.14724637681159422,
+  "guard_tick": null,
+  "brake_ticks": 4,
+  "handoff_tick": 31,
+  "solve_wall_s": 0.054974300030153245,
+  "complete": true,
+  "trace_s": 14.475,
+  "finish_s": 14.475,
+  "route_m": 10.335000000000012,
+  "retreat_m": [
+    0.25334736842105277,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "retreat_count": 1,
+  "safety": {
+    "certified": true,
+    "pair_lower_m": 0.2753999999999994,
+    "wall_lower_m": 0.11889999999999544,
+    "speed_upper_mps": 1.3002753036437256,
+    "acceleration_upper_mps2": 1.9263337831758887,
+    "jerk_upper_mps3": 7.2533333333333365
+  },
+  "recovery": {
+    "wall_s": 0.054960999987088144,
+    "assessed": 13,
+    "accepted": 8,
+    "mode": "one_berth",
+    "retreater": 0,
+    "berth_x_m": -0.2957684210526315,
+    "orientation": 1,
+    "certified": true,
+    "pair_lower_m": 0.2753999999999994,
+    "wall_lower_m": 0.11889999999999544,
+    "speed_upper_mps": 1.3002753036437256,
+    "acceleration_upper_mps2": 1.9263337831758887,
+    "jerk_upper_mps3": 7.2533333333333365,
+    "retreat_m": [
+      0.2754000000000001,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "duration_s": 12.15,
+    "length_m": 8.67971395881007,
+    "recovery_phases": 8,
+    "status": "verified"
+  },
+  "detector_checks": 27,
+  "detector_max_ms": 12.32239999808371,
+  "detector_median_ms": 2.1694000461138785
+}

@@ -1,0 +1,2807 @@
+{
+  "registry_sha256": "55f020f36dc0d22d71db7d0a66596ac2e993b2d2f7146fcaad31b4ffe9c8b806",
+  "trials": 12,
+  "checked": 180,
+  "certified": 180,
+  "failures": 0,
+  "clearance_lower_m": 0.275399999999996,
+  "minimum_signed_velocity_mps": -1.6903145549918038e-15,
+  "cases": [
+    {
+      "case": "crowded_210_1",
+      "trigger_tick": 23,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": 0.0,
+          "endpoint_error_m": 5.662137425588298e-15,
+          "rest_error": 1.1227130336521882e-15,
+          "duration_s": 9.075
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": 0.0,
+          "endpoint_error_m": 5.662137425588298e-15,
+          "rest_error": 1.1227130336521882e-15,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": 0.0,
+          "endpoint_error_m": 5.662137425588298e-15,
+          "rest_error": 1.1227130336521882e-15,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -5.009881398621024e-16,
+          "endpoint_error_m": 4.773959005888173e-15,
+          "rest_error": 1.0560996521746795e-15,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.6903145549918038e-15,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.6903145549918038e-15,
+          "duration_s": 7.574999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.6903145549918038e-15,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.6903145549918038e-15,
+          "duration_s": 8.7
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.6903145549918038e-15,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.6903145549918038e-15,
+          "duration_s": 9.0
+        }
+      ]
+    },
+    {
+      "case": "crowded_210_2",
+      "trigger_tick": 26,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 9.075
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.5543122344752192e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 9.075
+        }
+      ]
+    },
+    {
+      "case": "crowded_210_3",
+      "trigger_tick": 26,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": -5.95357096955241e-16,
+          "endpoint_error_m": 1.1102230246251565e-15,
+          "rest_error": 1.0685896612017132e-15,
+          "duration_s": 9.075
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": -5.95357096955241e-16,
+          "endpoint_error_m": 1.3322676295501878e-15,
+          "rest_error": 5.95357096955241e-16,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": -5.95357096955241e-16,
+          "endpoint_error_m": 2.4424906541753444e-15,
+          "rest_error": 1.1032841307212493e-15,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -4.787836793695993e-16,
+          "endpoint_error_m": 1.1102230246251565e-15,
+          "rest_error": 5.828670879282072e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": -1.3253287356462769e-15,
+          "endpoint_error_m": 8.326672684688674e-15,
+          "rest_error": 1.3253287356462769e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -1.2920220449075225e-15,
+          "endpoint_error_m": 7.882583474838611e-15,
+          "rest_error": 1.2920220449075225e-15,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -4.787836793695993e-16,
+          "endpoint_error_m": 1.1102230246251565e-15,
+          "rest_error": 1.0685896612017132e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.3253287356462769e-15,
+          "endpoint_error_m": 8.326672684688674e-15,
+          "rest_error": 1.3253287356462769e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.3253287356462769e-15,
+          "endpoint_error_m": 8.326672684688674e-15,
+          "rest_error": 1.3253287356462769e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.3586354263850313e-15,
+          "endpoint_error_m": 8.770761894538737e-15,
+          "rest_error": 1.3586354263850313e-15,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -5.620504062164862e-16,
+          "endpoint_error_m": 1.1102230246251565e-15,
+          "rest_error": 1.0685896612017132e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.3253287356462769e-15,
+          "endpoint_error_m": 8.326672684688674e-15,
+          "rest_error": 1.3253287356462769e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.3253287356462769e-15,
+          "endpoint_error_m": 8.326672684688674e-15,
+          "rest_error": 1.3253287356462769e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.3586354263850313e-15,
+          "endpoint_error_m": 8.770761894538737e-15,
+          "rest_error": 1.3586354263850313e-15,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.3586354263850313e-15,
+          "endpoint_error_m": 8.770761894538737e-15,
+          "rest_error": 1.3586354263850313e-15,
+          "duration_s": 9.075
+        }
+      ]
+    },
+    {
+      "case": "crowded_210_4",
+      "trigger_tick": 29,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -6.314393452555587e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 6.314393452555587e-16,
+          "duration_s": 9.15
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -6.314393452555587e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 6.314393452555587e-16,
+          "duration_s": 8.85
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -6.314393452555587e-16,
+          "endpoint_error_m": 2.3314683517128287e-15,
+          "rest_error": 7.840950111415168e-16,
+          "duration_s": 7.725
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -6.716849298982202e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 6.453171330633722e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -6.716849298982202e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 6.453171330633722e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -6.453171330633722e-16,
+          "endpoint_error_m": 8.881784197001252e-16,
+          "rest_error": 6.453171330633722e-16,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -4.19109191795997e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 4.718447854656915e-16,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -4.19109191795997e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 5.564992910933604e-16,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -2.5673907444456745e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 5.564992910933604e-16,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -6.925016116099424e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 6.925016116099424e-16,
+          "duration_s": 7.574999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -5.981326545168039e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 5.981326545168039e-16,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.981326545168039e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 5.981326545168039e-16,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.981326545168039e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 5.981326545168039e-16,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -6.925016116099424e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 6.925016116099424e-16,
+          "duration_s": 8.7
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -7.008282842946311e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 7.008282842946311e-16,
+          "duration_s": 9.075
+        }
+      ]
+    },
+    {
+      "case": "crowded_214_1",
+      "trigger_tick": 23,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": 0.0,
+          "endpoint_error_m": 5.662137425588298e-15,
+          "rest_error": 1.1227130336521882e-15,
+          "duration_s": 9.075
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": 0.0,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.8138268664813497e-15,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": 0.0,
+          "endpoint_error_m": 5.662137425588298e-15,
+          "rest_error": 1.1227130336521882e-15,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.275399999999996,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 6.106226635438361e-15,
+          "rest_error": 1.7583157152500923e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.2795320358804935e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.009881398621024e-16,
+          "endpoint_error_m": 4.773959005888173e-15,
+          "rest_error": 1.0560996521746795e-15,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.275399999999996,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 6.328271240363392e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -1.6903145549918038e-15,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.6903145549918038e-15,
+          "duration_s": 7.574999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.275399999999996,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -1.6903145549918038e-15,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.6903145549918038e-15,
+          "duration_s": 8.7
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -1.6903145549918038e-15,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.6903145549918038e-15,
+          "duration_s": 9.0
+        }
+      ]
+    },
+    {
+      "case": "crowded_214_2",
+      "trigger_tick": 26,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 9.075
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.8138268664813497e-15,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.275399999999996,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 6.106226635438361e-15,
+          "rest_error": 1.7583157152500923e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 2.104219576359867e-15,
+          "rest_error": 1.2795320358804935e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.5543122344752192e-15,
+          "rest_error": 8.007483565108948e-16,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.275399999999996,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 6.328271240363392e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.275399999999996,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 9.075
+        }
+      ]
+    },
+    {
+      "case": "crowded_214_3",
+      "trigger_tick": 26,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": -5.95357096955241e-16,
+          "endpoint_error_m": 1.1102230246251565e-15,
+          "rest_error": 1.0685896612017132e-15,
+          "duration_s": 9.075
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": -5.95357096955241e-16,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.8138268664813497e-15,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": -5.95357096955241e-16,
+          "endpoint_error_m": 2.4424906541753444e-15,
+          "rest_error": 1.1032841307212493e-15,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.275399999999996,
+          "minimum_signed_velocity_mps": -4.787836793695993e-16,
+          "endpoint_error_m": 6.106226635438361e-15,
+          "rest_error": 1.7583157152500923e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.3253287356462769e-15,
+          "endpoint_error_m": 8.326672684688674e-15,
+          "rest_error": 1.3253287356462769e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.2920220449075225e-15,
+          "endpoint_error_m": 7.882583474838611e-15,
+          "rest_error": 1.2920220449075225e-15,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.275399999999996,
+          "minimum_signed_velocity_mps": -4.787836793695993e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -1.3253287356462769e-15,
+          "endpoint_error_m": 8.326672684688674e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -1.3253287356462769e-15,
+          "endpoint_error_m": 8.326672684688674e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -1.3586354263850313e-15,
+          "endpoint_error_m": 8.770761894538737e-15,
+          "rest_error": 1.3586354263850313e-15,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.275399999999996,
+          "minimum_signed_velocity_mps": -5.620504062164862e-16,
+          "endpoint_error_m": 6.217248937900877e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -1.3253287356462769e-15,
+          "endpoint_error_m": 8.326672684688674e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -1.3253287356462769e-15,
+          "endpoint_error_m": 8.326672684688674e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -1.3586354263850313e-15,
+          "endpoint_error_m": 8.770761894538737e-15,
+          "rest_error": 1.3586354263850313e-15,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -1.3586354263850313e-15,
+          "endpoint_error_m": 8.770761894538737e-15,
+          "rest_error": 1.3586354263850313e-15,
+          "duration_s": 9.075
+        }
+      ]
+    },
+    {
+      "case": "crowded_214_4",
+      "trigger_tick": 29,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": -6.314393452555587e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 6.314393452555587e-16,
+          "duration_s": 9.15
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": -6.314393452555587e-16,
+          "endpoint_error_m": 6.8833827526759706e-15,
+          "rest_error": 1.8693380177126068e-15,
+          "duration_s": 8.85
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999994,
+          "minimum_signed_velocity_mps": -6.314393452555587e-16,
+          "endpoint_error_m": 2.3314683517128287e-15,
+          "rest_error": 7.840950111415168e-16,
+          "duration_s": 7.725
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.275399999999996,
+          "minimum_signed_velocity_mps": -6.716849298982202e-16,
+          "endpoint_error_m": 6.106226635438361e-15,
+          "rest_error": 1.7583157152500923e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -6.716849298982202e-16,
+          "endpoint_error_m": 2.104219576359867e-15,
+          "rest_error": 1.2795320358804935e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -6.453171330633722e-16,
+          "endpoint_error_m": 1.3322676295501878e-15,
+          "rest_error": 8.007483565108948e-16,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999604,
+          "minimum_signed_velocity_mps": -4.19109191795997e-16,
+          "endpoint_error_m": 6.328271240363392e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -4.19109191795997e-16,
+          "endpoint_error_m": 6.328271240363392e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -2.5673907444456745e-16,
+          "endpoint_error_m": 6.439293542825908e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -6.925016116099424e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 6.925016116099424e-16,
+          "duration_s": 7.574999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999604,
+          "minimum_signed_velocity_mps": -5.981326545168039e-16,
+          "endpoint_error_m": 6.328271240363392e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -5.981326545168039e-16,
+          "endpoint_error_m": 6.328271240363392e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999976,
+          "minimum_signed_velocity_mps": -5.981326545168039e-16,
+          "endpoint_error_m": 6.328271240363392e-15,
+          "rest_error": 1.9456658506555855e-15,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -6.925016116099424e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 6.925016116099424e-16,
+          "duration_s": 8.7
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999996,
+          "minimum_signed_velocity_mps": -7.008282842946311e-16,
+          "endpoint_error_m": 1.3322676295501878e-15,
+          "rest_error": 7.008282842946311e-16,
+          "duration_s": 9.075
+        }
+      ]
+    },
+    {
+      "case": "crowded_218_1",
+      "trigger_tick": 23,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": 0.0,
+          "endpoint_error_m": 5.662137425588298e-15,
+          "rest_error": 1.1227130336521882e-15,
+          "duration_s": 9.075
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": 0.0,
+          "endpoint_error_m": 5.662137425588298e-15,
+          "rest_error": 1.1227130336521882e-15,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": 0.0,
+          "endpoint_error_m": 5.662137425588298e-15,
+          "rest_error": 1.1227130336521882e-15,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -5.009881398621024e-16,
+          "endpoint_error_m": 4.773959005888173e-15,
+          "rest_error": 1.0560996521746795e-15,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.6903145549918038e-15,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.6903145549918038e-15,
+          "duration_s": 7.574999999999999
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.342948306008572e-16,
+          "endpoint_error_m": 5.218048215738236e-15,
+          "rest_error": 1.0894063429134339e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.6903145549918038e-15,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.6903145549918038e-15,
+          "duration_s": 8.7
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.6903145549918038e-15,
+          "endpoint_error_m": 6.661338147750939e-15,
+          "rest_error": 1.6903145549918038e-15,
+          "duration_s": 9.0
+        }
+      ]
+    },
+    {
+      "case": "crowded_218_2",
+      "trigger_tick": 26,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 9.075
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.5543122344752192e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -3.885780586188048e-16,
+          "endpoint_error_m": 1.7763568394002505e-15,
+          "rest_error": 7.355227538141662e-16,
+          "duration_s": 9.075
+        }
+      ]
+    },
+    {
+      "case": "crowded_218_3",
+      "trigger_tick": 27,
+      "trigger_phase": "nominal",
+      "replayed_brake_ticks": 4,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -1.8041124150158794e-16,
+          "endpoint_error_m": 2.220446049250313e-15,
+          "rest_error": 8.590350653037163e-16,
+          "duration_s": 9.075
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -3.8163916471489756e-17,
+          "endpoint_error_m": 2.220446049250313e-15,
+          "rest_error": 8.590350653037163e-16,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -4.2327252813834093e-16,
+          "endpoint_error_m": 2.220446049250313e-15,
+          "rest_error": 8.590350653037163e-16,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.0338951916821766e-15,
+          "endpoint_error_m": 4.107825191113079e-15,
+          "rest_error": 1.0338951916821766e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27540000000000003,
+          "minimum_signed_velocity_mps": -1.8041124150158794e-16,
+          "endpoint_error_m": 1.2212453270876722e-15,
+          "rest_error": 6.938893903907228e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -1.124100812432975e-16,
+          "endpoint_error_m": 1.2212453270876722e-15,
+          "rest_error": 6.938893903907228e-16,
+          "duration_s": 7.05
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.0338951916821766e-15,
+          "endpoint_error_m": 4.107825191113079e-15,
+          "rest_error": 1.0338951916821766e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.8041124150158794e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 4.718447854656915e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.4571677198205217e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 4.718447854656915e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.067201882420931e-15,
+          "endpoint_error_m": 4.551914400963142e-15,
+          "rest_error": 1.067201882420931e-15,
+          "duration_s": 7.6499999999999995
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.0338951916821766e-15,
+          "endpoint_error_m": 4.107825191113079e-15,
+          "rest_error": 1.0338951916821766e-15,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.8041124150158794e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 4.718447854656915e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -1.4571677198205217e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 4.718447854656915e-16,
+          "duration_s": 8.475
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.067201882420931e-15,
+          "endpoint_error_m": 4.551914400963142e-15,
+          "rest_error": 1.067201882420931e-15,
+          "duration_s": 8.775
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -1.067201882420931e-15,
+          "endpoint_error_m": 4.551914400963142e-15,
+          "rest_error": 1.067201882420931e-15,
+          "duration_s": 9.075
+        }
+      ]
+    },
+    {
+      "case": "crowded_218_4",
+      "trigger_tick": 33,
+      "trigger_phase": "after_brake",
+      "replayed_brake_ticks": 0,
+      "subsets": [
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999998,
+          "minimum_signed_velocity_mps": -6.314393452555587e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 6.314393452555587e-16,
+          "duration_s": 8.85
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999998,
+          "minimum_signed_velocity_mps": -6.314393452555587e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 6.314393452555587e-16,
+          "duration_s": 8.549999999999999
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            2,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999998,
+          "minimum_signed_velocity_mps": -6.314393452555587e-16,
+          "endpoint_error_m": 2.3314683517128287e-15,
+          "rest_error": 7.840950111415168e-16,
+          "duration_s": 7.425
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -6.716849298982202e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 6.453171330633722e-16,
+          "duration_s": 8.174999999999999
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -6.716849298982202e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 6.453171330633722e-16,
+          "duration_s": 8.174999999999999
+        },
+        {
+          "aircraft": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999987,
+          "minimum_signed_velocity_mps": -6.453171330633722e-16,
+          "endpoint_error_m": 8.881784197001252e-16,
+          "rest_error": 6.453171330633722e-16,
+          "duration_s": 6.75
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -4.19109191795997e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 4.718447854656915e-16,
+          "duration_s": 8.25
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -4.19109191795997e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 5.564992910933604e-16,
+          "duration_s": 8.25
+        },
+        {
+          "aircraft": [
+            0,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -2.5673907444456745e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 5.564992910933604e-16,
+          "duration_s": 8.25
+        },
+        {
+          "aircraft": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -6.925016116099424e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 6.925016116099424e-16,
+          "duration_s": 7.2749999999999995
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.981326545168039e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 5.981326545168039e-16,
+          "duration_s": 8.25
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2753999999999999,
+          "minimum_signed_velocity_mps": -5.981326545168039e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 5.981326545168039e-16,
+          "duration_s": 8.25
+        },
+        {
+          "aircraft": [
+            1,
+            2,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.2754,
+          "minimum_signed_velocity_mps": -5.981326545168039e-16,
+          "endpoint_error_m": 6.661338147750939e-16,
+          "rest_error": 5.981326545168039e-16,
+          "duration_s": 8.25
+        },
+        {
+          "aircraft": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -6.925016116099424e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 6.925016116099424e-16,
+          "duration_s": 8.4
+        },
+        {
+          "aircraft": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "certified": true,
+          "continuous_motion_certified": true,
+          "minimum_clearance_m": 0.27539999999999965,
+          "minimum_signed_velocity_mps": -7.008282842946311e-16,
+          "endpoint_error_m": 9.992007221626409e-16,
+          "rest_error": 7.008282842946311e-16,
+          "duration_s": 8.775
+        }
+      ]
+    }
+  ]
+}

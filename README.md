@@ -8,12 +8,43 @@ verification, offset-passage search, and nonlinear tracking.
 | Location | Contents |
 | --- | --- |
 | Repository root | Lean proof project and an exact-arithmetic six-aircraft construction |
-| [`certificates/`](certificates/) | Straight-passage certificates, minimum hitting set, and Bernstein motion bounds |
+| [`certificates/`](certificates/) | Straight-passage certificates for pairs and opposing groups, minimum hitting set, and Bernstein motion bounds |
+| [`experiments/six_aircraft/`](experiments/six_aircraft/) | Fig. 4 detector, common recovery solver, 12 fixed inputs and all 36 executed traces |
+| [`evidence/certificate_domain/`](evidence/certificate_domain/) | Certificate outcomes as available width and within-row axial offset vary |
 | [`offset_recovery/`](offset_recovery/) | Route-order certificates, staged refuge and parking search, and bounded-jerk recovery |
 | [`tracking/`](tracking/) | Six-degree-of-freedom tracker and reference replay interface |
 | [`examples/`](examples/) | Continuous-motion checks and a vector packing diagram |
 
-## Run the Python examples
+## Reproduce Figs. 2 and 4
+
+From the repository root, run the following commands with Python 3.12.
+
+```sh
+python verify_six_vs_four.py
+python -m pip install -r requirements.txt
+python -m experiments.six_aircraft.verify
+```
+
+For **Fig. 2**, the first command prints the retreat allowance $0.10d$, the
+normalized squared bound $0.908913514$ from Eq. (6) and its rational enclosure.
+Removing any one aircraft gives a verified five-aircraft passage with zero
+retreat and minimum separation $1.02d$. The output lists all six removals,
+all 15 four-aircraft checks, and the one-retreater six-aircraft recovery. [Figure 2](examples/packing_geometry.pdf)
+
+For **Fig. 4**, the last command evaluates the online detector on each
+observed decision tick, re-integrates the stored controls, checks continuous
+safety and computes each layout's finish-time difference. With zero retreat
+allowance, testing groups up to four certifies 0/12 layouts and testing
+groups up to six certifies 12/12. All three policies finish all 12 missions.
+The paired median finish saving is 6.5 ticks of 75 ms, or 0.4875 s
+(0.488 s rounded). The twelve moving approaches have their own starts,
+goals and release times. [Inputs, per-layout results and fresh closed-loop runs](experiments/six_aircraft/README.md)
+
+Run the static width and axial-offset sweep with
+`python evidence/certificate_domain/scan.py`. Each grid point records
+the first accepted trial advance, where available. [Sweep protocol](evidence/certificate_domain/README.md) · [Width and offset figure](evidence/certificate_domain/certificate_domain.pdf)
+
+## Other Python examples
 
 Use Python 3.12 and install the pinned dependencies in a virtual
 environment. From the repository root, run the following commands.
@@ -28,7 +59,7 @@ python -m offset_recovery.motion_demo
 python tracking/demo.py
 ```
 
-To render the four-aircraft packing diagram, install the plotting
+To render the Fig. 2 packing diagram, install the plotting
 dependency and supply an output path.
 
 ```sh
@@ -36,7 +67,7 @@ python -m pip install -r examples/requirements.txt
 python examples/render_packing_geometry.py packing_geometry.pdf
 ```
 
-The runnable examples generate their own layouts and trajectories.
+The synthetic motion examples generate their own layouts and trajectories.
 The tracking documentation describes the archived inputs needed to
 replay a manuscript run. The offset recovery documentation describes
 its trajectory generation and the backend interface.
@@ -82,7 +113,7 @@ The Lean statements take the geometric and continuity hypotheses as explicit pre
 
 Run `python verify_six_vs_four.py` to check the six-aircraft certificate and explicit paths for individual subgroups. The program computes the exact minimum pair distance during each segment by minimizing a quadratic over the interval of a shared interpolation parameter. Each segment admits a rest-to-rest quintic time law, so the paths have continuous position, velocity, and acceleration. Arbitrary positive speed, acceleration, and jerk limits can be met by increasing the segment times.
 
-The six-aircraft certificate requires at least one retreat. The checked six-aircraft recovery retreats exactly one aircraft by $1.15d$. All 15 four-aircraft subsets have paths with nondecreasing axial progress and pair separation at least $1.02d$ throughout.
+With all six aircraft present, the certificate requires at least one retreat beyond $0.10d$. A checked trajectory with one aircraft retreating $1.15d$ attains the lower bound on the number of retreaters.
 
 ## Browser check
 

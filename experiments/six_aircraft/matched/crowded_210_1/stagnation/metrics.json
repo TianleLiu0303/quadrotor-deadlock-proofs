@@ -1,0 +1,184 @@
+{
+  "case": "crowded_210_1",
+  "arm": "stagnation",
+  "trigger": {
+    "reason": "stagnation",
+    "tick": 34,
+    "pair": [
+      0,
+      3
+    ],
+    "witnesses": []
+  },
+  "proof_at_trigger": {
+    "pairs_and_four": [],
+    "through_six": [
+      {
+        "kind": "packing",
+        "group_size": 3,
+        "aircraft": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "proved": true,
+        "axis": 0,
+        "signs": [
+          1.0,
+          1.0,
+          1.0,
+          -1.0,
+          -1.0,
+          -1.0
+        ],
+        "pairs": [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "groups": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            3,
+            4,
+            5
+          ]
+        ],
+        "axial_domain_m": [
+          -0.02766142732283467,
+          0.24711865406779696
+        ],
+        "bands_m": [
+          [
+            -0.02766141732283467,
+            0.1073385826771654
+          ],
+          [
+            -0.02766141732283467,
+            0.1073385826771654
+          ],
+          [
+            -0.02766141732283467,
+            0.1073385826771654
+          ],
+          [
+            0.1121186440677969,
+            0.24711864406779696
+          ],
+          [
+            0.1121186440677969,
+            0.24711864406779696
+          ],
+          [
+            0.1121186440677969,
+            0.24711864406779696
+          ]
+        ],
+        "transverse_m": [
+          -1.9999999994736442e-08,
+          0.56700002
+        ],
+        "center_width_m": 0.5670000500000001,
+        "pair_separation_m": 0.27,
+        "min_initial_rank_gap_lower_m": 0.2747800513906316,
+        "max_initial_rank_gap_upper_m": 0.2747800713906316,
+        "same_direction_axial_span_upper_m": 0.13500001000000006,
+        "min_side_spacing_m": 0.2338268317012897,
+        "first_advance_bound_m": 0.13500000000000006,
+        "boundary_pair_max_m": 0.1714881369081436,
+        "max_rank_pair_axial_m": 0.13978008139063153,
+        "max_rank_pair_transverse_m": 0.09934639659742067,
+        "initial_progress_m": [
+          -0.02766141732283467,
+          -0.02766141732283467,
+          -0.02766141732283467,
+          0.24711864406779696,
+          0.24711864406779696,
+          0.24711864406779696
+        ],
+        "retreat_budget_m": 0.0,
+        "verifiers": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  "trigger_phase": "after_brake",
+  "trigger_speed_mps": 0.0,
+  "guard_tick": 26,
+  "brake_ticks": 4,
+  "handoff_tick": 35,
+  "solve_wall_s": 0.055856999999377877,
+  "complete": true,
+  "trace_s": 14.625,
+  "finish_s": 14.625,
+  "route_m": 10.035000000000014,
+  "retreat_m": [
+    0.27540000000000014,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "retreat_count": 1,
+  "safety": {
+    "certified": true,
+    "pair_lower_m": 0.2747800613906316,
+    "wall_lower_m": 0.10809999999999986,
+    "speed_upper_mps": 1.3077552998182922,
+    "acceleration_upper_mps2": 1.9515738498789355,
+    "jerk_upper_mps3": 7.2533333333333365
+  },
+  "recovery": {
+    "wall_s": 0.05584149999776855,
+    "assessed": 13,
+    "accepted": 8,
+    "mode": "one_berth",
+    "retreater": 0,
+    "berth_x_m": -0.3030614173228347,
+    "orientation": 1,
+    "certified": true,
+    "pair_lower_m": 0.2747800613906316,
+    "wall_lower_m": 0.10809999999999986,
+    "speed_upper_mps": 1.3077552998182922,
+    "acceleration_upper_mps2": 1.9515738498789355,
+    "jerk_upper_mps3": 7.2533333333333365,
+    "retreat_m": [
+      0.27540000000000014,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "duration_s": 12.0,
+    "length_m": 8.519340184171895,
+    "recovery_phases": 8,
+    "status": "verified"
+  },
+  "detector_checks": 32,
+  "detector_max_ms": 0.0015999539755284786,
+  "detector_median_ms": 0.0011999800335615873
+}
