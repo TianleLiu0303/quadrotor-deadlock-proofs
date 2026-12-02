@@ -27,16 +27,16 @@ def separated(points):
                for (x1, y1), (x2, y2) in itertools.combinations(points, 2))
 
 
-def first_trial(width, minimum_gap, maximum_gap, initial_spread, k, step):
+def first_trial(width, minimum_gap, maximum_gap, initial_spread, k, step, cap=CAP):
     """Smallest positive grid h satisfying every packing premise."""
     n = k - 1
     # All six goals require exactly TRAVEL axial advance. S<d is strict.
-    stop = min(minimum_gap // 2, D - CAP - initial_spread - 1, TRAVEL - 1)
+    stop = min(minimum_gap // 2, D - cap - initial_spread - 1, TRAVEL - 1)
     for h in range(step, stop + 1, step):
-        spread = initial_spread + CAP + h
+        spread = initial_spread + cap + h
         beta_sq = D**2 - spread**2
         # Equivalent to (G+delta-h)^2 + (W-n*sqrt(beta_sq))^2 < d^2.
-        lhs = (maximum_gap + CAP - h)**2 + width**2 + n**2 * beta_sq - D**2
+        lhs = (maximum_gap + cap - h)**2 + width**2 + n**2 * beta_sq - D**2
         if lhs < 0 or lhs**2 < 4 * width**2 * n**2 * beta_sq:
             return h
     return None
@@ -84,9 +84,18 @@ def scan():
             else:
                 category = fine_category = "invalid"
                 trial = fine_trial = None
+            auxiliary_h = None
+            if category == "unresolved" and width // 2 - MARGIN >= D:
+                # Center both reference columns on their outer aircraft. The
+                # actual middle ranks start at signed progress -offset and
+                # obey signed progress >= -offset-CAP for all admissible time.
+                # Their terminal signed progress is TRAVEL-offset.
+                assert TRAVEL - offset > GAP // 2
+                auxiliary_h = first_trial(width, GAP, GAP, 0, 3, COARSE, cap=CAP + offset)
             rows.append(dict(width_d=normalized(width), offset_d=normalized(offset),
                              category=category, witness_h_d=normalized(trial),
-                             fine_category=fine_category, fine_h_d=normalized(fine_trial)))
+                             fine_category=fine_category, fine_h_d=normalized(fine_trial),
+                             shifted_reference_h_d=normalized(auxiliary_h)))
     return rows
 
 
@@ -123,6 +132,10 @@ def plot(rows, destination):
     inset.imshow(data, origin="lower", interpolation="nearest", aspect="auto", cmap=cmap,
                  norm=BoundaryNorm(np.arange(-.5, 4.5), 4), extent=(left, right, bottom, top))
     inset.plot(2.10, 0, marker="*", markersize=4, color="black")
+    auxiliary = [row for row in rows if row["shifted_reference_h_d"]]
+    inset.scatter([float(row["width_d"]) for row in auxiliary],
+                  [float(row["offset_d"]) for row in auxiliary],
+                  s=7, facecolors="none", edgecolors="#252525", linewidths=.55)
     inset.set(xlim=(2.04, 2.36), ylim=(-.012, .095), xticks=[2.1, 2.3], yticks=[0, .05])
     inset.tick_params(length=1.4, pad=1.2, labelsize=6.2)
     for spine in inset.spines.values():
@@ -150,6 +163,8 @@ def main():
     print(dict(Counter(row["category"] for row in rows)))
     print("Changed classifications at half h spacing:",
           sum(row["fine_category"] != row["category"] for row in rows))
+    print("Unresolved snapshots independently certified with aligned reference columns:",
+          sum(bool(row["shifted_reference_h_d"]) for row in rows))
     if args.plot:
         plot(rows, args.plot)
 
