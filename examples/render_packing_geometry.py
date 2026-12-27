@@ -2,7 +2,6 @@
 
 import argparse
 import importlib.util
-from itertools import product
 from math import sqrt
 from pathlib import Path
 
@@ -18,8 +17,6 @@ FIGURES = Path(__file__).resolve().parent
 FORWARD, REVERSE = "#225d88", "#ae511a"
 INK, RULE = "#23323a", "#7f8a90"
 DISTANCE, FILL = "#983c40", "#d9e8ed"
-FLEET = tuple(product(range(2), range(3)))
-SUBSET = tuple(aircraft for aircraft in FLEET if aircraft != (0, 0))
 RANK_STYLES = ("-", "--", ":")
 
 
@@ -54,17 +51,14 @@ def initial_positions(ax, source, agents):
 
 def path_projection(ax, source):
     """Sample the exact rest-to-rest time law within each construction phase."""
-    states = source.five_path(SUBSET)
-    source.verify_path(SUBSET, states)
-    positions = np.array(states, dtype=float)
-    f = np.linspace(0, 1, 90)
-    smooth_progress = f**3 * (10 - 15*f + 6*f**2)
-    for aircraft, (direction, rank) in enumerate(SUBSET):
-        xseries = []
-        phase = []
-        for j, (a, b) in enumerate(zip(positions[:-1], positions[1:])):
-            phase.extend(j + f)
-            xseries.extend(a[aircraft, 0] + smooth_progress * (b[aircraft, 0] - a[aircraft, 0]))
+    subset = source.FLEET[1:]
+    states = source.five_path(subset)
+    source.verify_path(subset, states)
+    x = np.asarray(states, dtype=float)[:, :, 0]
+    phase = np.linspace(0, len(x)-1, 89*(len(x)-1)+1)
+    j = np.minimum(phase.astype(int), len(x)-2)
+    positions = x[j] + source.progress(phase-j)[:, None] * (x[j+1] - x[j])
+    for xseries, (direction, rank) in zip(positions.T, subset):
         color = FORWARD if direction == 0 else REVERSE
         ax.plot(phase, xseries, color=color, linestyle=RANK_STYLES[rank],
                 linewidth=1.15, dash_capstyle="butt")
@@ -74,7 +68,7 @@ def path_projection(ax, source):
 
 def separation_envelope(ax, source):
     """Necessary component bounds for a same-rank pair at a first advance."""
-    delta, h = .10, .28
+    delta, h = float(source.ALLOWANCE), float(source.ADVANCE)
     start_gap = float(source.STARTS[1] - source.STARTS[0])
     beta = sqrt(1 - (h + delta)**2)
     xmin = start_gap - 2*h
@@ -110,8 +104,8 @@ def render(checker_path, destination, preview):
     fig = plt.figure(figsize=(3.42, 2.43))
     for x, label in ((.04, "(a) Five can pass"), (.54, "(b) Six require retreat")):
         fig.text(x, .974, label, va="top", fontweight="bold", fontsize=8.0)
-    initial_positions(fig.add_axes([.052, .64, .40, .27]), source, SUBSET)
-    initial_positions(fig.add_axes([.552, .64, .40, .27]), source, FLEET)
+    initial_positions(fig.add_axes([.052, .64, .40, .27]), source, source.FLEET[1:])
+    initial_positions(fig.add_axes([.552, .64, .40, .27]), source, source.FLEET)
     left = fig.add_axes([.135, .16, .345, .410])
     right = fig.add_axes([.640, .16, .305, .410])
     path_projection(left, source)

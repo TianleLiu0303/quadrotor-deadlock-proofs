@@ -18,12 +18,34 @@ LANES = (Q(3, 100), Q(21, 20), Q(207, 100))
 STARTS = (Q(0), Q(11, 10))
 GOALS = (Q(18, 5), Q(-5, 2))
 STAGING = (Q(23, 10), Q(-6, 5))
+FLEET = tuple(itertools.product(range(2), range(3)))
+ADVANCE, ALLOWANCE = Q(7, 25), Q(1, 10)
+
+
+def initial(agents):
+    return [(STARTS[c], LANES[r]) for c, r in agents]
+
+
+def phases(agents, moves):
+    """Apply each simultaneous group of (aircraft, x, lane) moves."""
+    positions = dict(zip(agents, initial(agents)))
+    path = [list(positions.values())]
+    for group in moves:
+        for aircraft, x, lane in group:
+            positions[aircraft] = (x, LANES[lane])
+        path.append(list(positions.values()))
+    return path
+
+
+def progress(t):
+    """Shared quintic phase law with zero speed and acceleration at both ends."""
+    return t**3 * (10 - 15*t + 6*t**2)
 
 
 def four_path(agents):
     """Return endpoint configurations for the six phases of the path."""
     rows = [[i for i, agent in enumerate(agents) if agent[0] == c] for c in range(2)]
-    states = [[(STARTS[c], LANES[r]) for c, r in agents]]
+    states = [initial(agents)]
 
     assigned = [0] * len(agents)
     for c, indices in enumerate(rows):
@@ -54,53 +76,38 @@ def four_path(agents):
 
 def six_path(agents):
     """A full recovery in which only reverse rank zero retreats."""
-    states = [[(STARTS[c], LANES[r]) for c, r in agents]]
     retreat_x = Q(9, 4)
-
-    def move(*changes):
-        following = states[-1].copy()
-        for c, r, x, lane in changes:
-            i = agents.index((c, r))
-            following[i] = (x, LANES[lane])
-        states.append(following)
-
-    move((1, 0, retreat_x, 0))
-    move((1, 0, retreat_x, 2))
-    move((0, 0, GOALS[0], 0))
-    move((1, 1, STARTS[1], 0))
-    move((0, 1, GOALS[0], 1))
-    move((1, 2, STARTS[1], 1), (1, 0, retreat_x, 0))
-    move((0, 2, GOALS[0], 2))
-    move((1, 1, GOALS[1], 0), (1, 2, GOALS[1], 1))
-    move((1, 1, GOALS[1], 1), (1, 2, GOALS[1], 2))
-    move((1, 0, GOALS[1], 0))
-    return states
+    f1, f2, f3, r1, r2, r3 = FLEET
+    return phases(agents, [
+        [(r1, retreat_x, 0)],
+        [(r1, retreat_x, 2)],
+        [(f1, GOALS[0], 0)],
+        [(r2, STARTS[1], 0)],
+        [(f2, GOALS[0], 1)],
+        [(r3, STARTS[1], 1), (r1, retreat_x, 0)],
+        [(f3, GOALS[0], 2)],
+        [(r2, GOALS[1], 0), (r3, GOALS[1], 1)],
+        [(r2, GOALS[1], 1), (r3, GOALS[1], 2)],
+        [(r1, GOALS[1], 0)],
+    ])
 
 
 def five_path(agents):
     """Clear the lane opposite the missing aircraft, then pass both pairs."""
-    fleet = set(itertools.product(range(2), range(3)))
-    (missing,) = fleet.difference(agents)
-    side, free_lane = missing
+    ((side, free_lane),) = set(FLEET).difference(agents)
     opposite = 1 - side
-    states = [[(STARTS[c], LANES[r]) for c, r in agents]]
-
-    def move(*commands):
-        following = states[-1].copy()
-        for aircraft, x, lane in commands:
-            following[agents.index(aircraft)] = (x, LANES[lane])
-        states.append(following)
-
-    move(((opposite, free_lane), GOALS[opposite], free_lane))
+    moves = [[((opposite, free_lane), GOALS[opposite], free_lane)]]
     paired_lanes = sorted((r for r in range(3) if r != free_lane),
                           key=lambda r: abs(r - free_lane))
     for lane in paired_lanes:
         a, b = (side, lane), (opposite, lane)
-        move((a, STARTS[side], free_lane))
-        move((a, STAGING[side], free_lane), (b, GOALS[opposite], lane))
-        move((a, STAGING[side], lane))
-        move((a, GOALS[side], lane))
-    return states
+        moves.extend([
+            [(a, STARTS[side], free_lane)],
+            [(a, STAGING[side], free_lane), (b, GOALS[opposite], lane)],
+            [(a, STAGING[side], lane)],
+            [(a, GOALS[side], lane)],
+        ])
+    return phases(agents, moves)
 
 
 def squared_gap_at_closest_approach(a0, a1, b0, b1):
@@ -114,7 +121,7 @@ def squared_gap_at_closest_approach(a0, a1, b0, b1):
 
 
 def verify_path(agents, path, retreater=None):
-    assert path[0] == [(STARTS[c], LANES[r]) for c, r in agents]
+    assert path[0] == initial(agents)
     assert path[-1] == [(GOALS[c], LANES[r]) for c, r in agents]
     assert all(0 < y < WIDTH for phase in path for _, y in phase)
     minimum = None
@@ -154,18 +161,18 @@ def packing_bound(h, delta):
 
 
 def check():
-    agents = list(itertools.product(range(2), range(3)))
-    starts = [(STARTS[c], LANES[r]) for c, r in agents]
+    agents = FLEET
+    starts = initial(agents)
     initial_gap_sq = min(
         squared_gap_at_closest_approach(a, a, b, b)
         for a, b in itertools.combinations(starts, 2)
     )
     assert initial_gap_sq > 1
 
-    h = Q(7, 25)
+    h = ADVANCE
     lower_zero, upper_zero = packing_bound(h, Q(0))
     assert lower_zero == upper_zero == Q(881, 1250)
-    delta = Q(1, 10)
+    delta = ALLOWANCE
     lower_tenth, upper_tenth = packing_bound(h, delta)
     assert Q(9089, 10000) < lower_tenth <= upper_tenth < Q(909, 1000)
 
@@ -210,4 +217,6 @@ def check():
 
 
 if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Run without -O to enable the proof checks.")
     print(json.dumps(check(), indent=2))

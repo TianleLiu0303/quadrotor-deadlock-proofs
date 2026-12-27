@@ -2,7 +2,6 @@
 from pathlib import Path
 from decimal import Decimal, ROUND_HALF_UP
 from statistics import median
-import json
 
 import numpy as np
 
@@ -34,31 +33,30 @@ def first_trigger(case, arm, states, record):
 
 
 def verify():
-    registry = HERE / "frozen.json"
-    matched = HERE / "matched"
-    figures = audit(registry, matched, HERE / "controls/fixtures/matched_subset_summary.json")
-    cases = json.loads(registry.read_text(encoding="utf8"))["crowded"]
+    if not __debug__:
+        raise SystemExit("Run without -O to enable the replay checks.")
+    results = {}
+
+    def check_trigger(case, arm, states, record):
+        trigger = first_trigger(case, arm, states, record)
+        stored = record["trigger"]
+        for key in ("reason", "tick", "pair"):
+            assert trigger.get(key) == stored.get(key)
+        for key in ("aircraft", "axis", "verifiers"):
+            assert [w[key] for w in trigger["witnesses"]] == [w[key] for w in stored["witnesses"]]
+        runs = results.setdefault(case["case"], {})
+        runs[arm] = (int(trigger["reason"] == "certificate"), len(states)-1)
+
+    figures = audit(HERE / "frozen.json", HERE / "matched",
+                    HERE / "controls/fixtures/matched_subset_summary.json", on_trace=check_trigger)
     tick_savings = []
     print("layout          certified (up to 4 / up to 6)   finish saving (s)")
-    for case in cases:
-        name = case["case"]
-        detected, finishes = {}, {}
-        for arm in ARMS:
-            run = matched / name / arm
-            metrics = json.loads((run / "metrics.json").read_text(encoding="utf8"))
-            with np.load(run / "trace.npz") as trace:
-                trigger = first_trigger(case, arm, trace["states"], metrics)
-                finishes[arm] = len(trace["jerk"])
-            stored = metrics["trigger"]
-            assert (trigger["reason"], trigger["tick"]) == (stored["reason"], stored["tick"])
-            for key in ("aircraft", "axis", "verifiers"):
-                assert [w[key] for w in trigger["witnesses"]] == [w[key] for w in stored["witnesses"]]
-            if trigger["reason"] == "stagnation":
-                assert trigger["pair"] == stored["pair"]
-            detected[arm] = int(trigger["reason"] == "certificate")
-        saving_ticks = finishes["pairs_and_four"] - finishes["through_six"]
+    for name, runs in results.items():
+        four, ticks4 = runs["pairs_and_four"]
+        six, ticks6 = runs["through_six"]
+        saving_ticks = ticks4 - ticks6
         tick_savings.append(saving_ticks)
-        print(f"{name:<18} {detected['pairs_and_four']} / {detected['through_six']:<18} {saving_ticks*DT:.3f}")
+        print(f"{name:<18} {four} / {six:<18} {saving_ticks*DT:.3f}")
     for arm in ARMS:
         row = figures["policies"][arm]
         print(f"{arm}: {row['certified']}/12 certified, {row['safe_finishes']}/12 safe finishes")

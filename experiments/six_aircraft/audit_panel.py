@@ -12,7 +12,8 @@ from offset_recovery.dynamics import DT, arc_lengths, rollout
 from .run_panel import ARMS, GOAL_RADIUS_M, RECOVERY_BUDGET_S, setup_approach, setback, verify, world_for
 
 
-def audit(registry_file, matched, subsets_file):
+def audit(registry_file, matched, subsets_file, *, on_trace=None):
+    """Audit each run once, optionally replaying its detector before closing the trace."""
     inputs = registry_file.read_bytes()
     registry = json.loads(inputs)
     digest = hashlib.sha256(inputs).hexdigest()
@@ -45,14 +46,19 @@ def audit(registry_file, matched, subsets_file):
                     assert witness["kind"] == "packing" and len(witness["aircraft"]) == 6
                     assert set(witness["aircraft"]) == set(witness["verifiers"])
                     assert witness["boundary_pair_max_m"] < config["separation_m"]
-            with np.load(matched / case / arm / "trace.npz", allow_pickle=False) as trace:
+            run = matched / case / arm
+            with np.load(run / "trace.npz", allow_pickle=False) as trace:
                 commands = trace["jerk"]
                 np.testing.assert_array_equal(trace["goals"], goals)
                 np.testing.assert_array_equal(trace["signs"], signs)
                 np.testing.assert_array_equal(trace["lower"], world.lower)
                 np.testing.assert_array_equal(trace["upper"], world.upper)
                 states = rollout(initial, commands)
-                np.testing.assert_allclose(states, trace["states"], atol=2e-10, rtol=0)
+                logged = trace["states"]
+                np.testing.assert_allclose(states, logged, atol=2e-10, rtol=0)
+                if on_trace is not None:
+                    assert row == json.loads((run / "metrics.json").read_text(encoding="utf8"))
+                    on_trace(config, arm, logged, row)
             bounds = verify(world, states, commands)
             assert bounds.certified
             assert np.all(np.linalg.norm(states[-1, :, 0] - goals, axis=1) <= GOAL_RADIUS_M)
