@@ -4,7 +4,7 @@
 
 **Can every aircraft reach its goal without backing up?** CertDAR uses corridor geometry to rule out impossible retreat limits. It then searches for a recovery and checks the motion continuously between control updates.
 
-[Reproduce the figures](#reproduce-the-figures) · [Lean proofs](#lean-proof-project) · [Verification log](verification.txt) · [Fig. 4 data and code](experiments/six_aircraft/)
+[Check the main results](#check-the-main-results) · [Reproduce the figures](#reproduce-the-figures) · [Lean proofs](#lean-proof-project) · [Verification log](verification.txt)
 
 ## Fig. 2 · Five can pass, six require a retreat
 
@@ -25,6 +25,19 @@ This is the **only layout among the 18 in Table I** that all three planners comp
 | CertDAR | 8.850 | 21.964 |
 | PriDRAM+ | 16.650 | 26.277 |
 | DLSC-GC (OSQP) | 24.450 | 57.399 |
+
+## Check the main results
+
+The two checks below use separate six-aircraft datasets. Run them from the repository root with Python 3.12 and NumPy. The inputs and witnesses are included.
+
+```sh
+python -B evidence/identifiability/verify.py
+python -B evidence/pruning/verify.py
+```
+
+**[What can the detector infer from biased readings?](evidence/identifiability/)** Of 32 stopped formations, 16 require retreat. With 5 mm of position uncertainty the detector certifies eight and raises no false alarms on the 16 passable starts. For every missed deadlock the script constructs a different formation with the same readings and a 20.1 s passage without retreat. This proves the 8/16 ceiling for these observations.
+
+**[What does pruning save?](evidence/pruning/)** Table III covers 48 starts, four methods and two run orders. Pruning raises first-trial successes from 27 to 39. On the 12 obstructed starts it saves an average of 0.304 s over Scan. Across all 48 starts the saving is 0.066 s. Plain, Scan and Prune commit identical reference controls for each start. The script verifies the bounds and controls and recomputes the table from recorded runs. It does not benchmark a fresh optimization or nonlinear simulation.
 
 ## Reproduce the figures
 

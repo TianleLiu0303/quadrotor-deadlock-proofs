@@ -24,6 +24,11 @@ clearance and input bounds and verifies stable arrival. It reports the paired
 finish saving per layout from the number of executed commands, including holds
 for measured recovery preparation. The median difference is 0.4875 s.
 
+The three policies give the same total team path length within each layout
+(agreement within 10⁻⁸ m). The recorded berth position differs in nine of
+the 12 layouts. The [separate Table III experiment](../../evidence/pruning/)
+checks equality of the reference controls for Plain, Scan and Prune.
+
 - [Fixed inputs](frozen.json) give starts, goals, release ticks, approach speeds and map bounds.
 - [Recorded per-layout results](matched/matched.csv) give all 36 completions, safety bounds, timings and trajectory lengths. Each run in [matched](matched/) contains its own metrics and executed trajectory.
 - [Detector](../../certificates/straight_passage.py) and [supervisor](run_panel.py) implement the two geometric policies and fallback. [Recovery](strip_recovery.py) is shared by the three policies.
