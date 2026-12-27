@@ -7,7 +7,10 @@ from statistics import fmean
 
 import numpy as np
 
-from geometry import SIGNS, certify, scan_alert, upper_bound
+if __package__:
+    from .geometry import SIGNS, certify, scan_alert, upper_bound
+else:
+    from geometry import SIGNS, certify, scan_alert, upper_bound
 
 HERE = Path(__file__).resolve().parent
 CASES = [f"S{i:02d}_{side}" for i in range(1, 25) for side in "AB"]

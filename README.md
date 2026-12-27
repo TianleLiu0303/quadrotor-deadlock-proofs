@@ -4,7 +4,58 @@
 
 **Can every aircraft reach its goal without backing up?** CertDAR uses corridor geometry to rule out impossible retreat limits. It then searches for a recovery and checks the motion continuously between control updates.
 
-[Check the main results](#check-the-main-results) · [Reproduce the figures](#reproduce-the-figures) · [Lean proofs](#lean-proof-project) · [Verification log](verification.txt)
+[Run the experiments](#run-the-experiments) · [Check the main results](#check-the-main-results) · [Reproduce the figures](#reproduce-the-figures) · [Lean proofs](#lean-proof-project)
+
+## Run the experiments
+
+**In a browser**, fork this repository, enable Actions in your fork, then
+open **Actions → Reproduce CertDAR → Run workflow**. Choose **full** to
+recompute all panels or **quick** to test the installation. The run page
+shows the Table III comparison and provides a downloadable results archive.
+Hosted runner load affects dispatch times.
+
+From the repository root on **Linux or WSL2**, run
+
+```sh
+bash reproduce.sh
+```
+
+Use Python 3.12 with `venv` and a C++17 compiler (`g++`). The launcher checks
+the [three Python dependencies](experiments/paired/requirements.txt) and
+installs missing versions in a project-local environment. The first install
+needs access to PyPI. An environment with the pinned packages works offline.
+Use `PYTHON=python3.12 bash reproduce.sh` to select the interpreter. Allow
+several minutes on a multicore CPU. No ROS, GPU or commercial solver is
+needed for the experiments below.
+
+| Study | What the command runs | Where to look |
+| --- | --- | --- |
+| [Fig. 4](experiments/six_aircraft/) | Fly the approaches again, run the detector and braking logic, then plan and check recovery on 12 layouts × 3 policies. | `fig4/summary.json` and 36 traces |
+| [Table III](experiments/paired/) | Start six planner processes per trial. Optimize new splines using measurements with 5 mm bias, check the commands and simulate the nonlinear plant on two time grids. Run 48 starts × 4 methods × 2 orders. | `paired/results.md` and `paired/comparison.json` |
+| [Offset flights](tracking/) | Reintegrate the four-aircraft, six-degree-of-freedom closed loop on two grids using the two original reference plans. | `tracking/summary.json` and state histories |
+| [Identifiability](evidence/identifiability/) and archived checks | Check 32 formations and their witnesses, the Fig. 2 construction, logged Fig. 3 controls and the published Table III records. | `logs/archive_*.log` |
+
+Open **`build/<timestamp>/summary.json`** for the overall verdict. In
+**`paired/results.md`**, compare the new flights under local timing with the
+same new commands under the published dispatch delays. The latter comparison
+isolates timing variation from changes in the optimized motion.
+
+The [full validation run](experiments/paired/validation.md) took about four
+minutes after installation. All 384 pairs of newly computed control arrays
+matched the archive. On the 12 obstructed starts Prune saved 0.291 s over
+Scan with measured waits and 0.304 s with matched waits.
+
+```sh
+bash reproduce.sh --quick                     # small live panels and all archive checks
+bash reproduce.sh --only paired --output build/my-table
+python -B reproduce.py --only archive fig4 tracking  # also works on Windows with requirements.txt
+```
+
+Each run needs a new or empty output directory. Quick mode tests the pipeline
+and covers two of the 48 Table III starts. To inspect the individual planner
+messages, trajectories and numerical checks, see the [experiment guide](experiments/paired/).
+Fig. 3 uses archived commands from the three planners. The external ROS
+baselines and [Lean build](#lean-proof-project) are separate from the live runs.
 
 ## Fig. 2 · Five can pass, six require a retreat
 
@@ -37,7 +88,7 @@ python -B evidence/pruning/verify.py
 
 **[What can the detector infer from biased readings?](evidence/identifiability/)** Of 32 stopped formations, 16 require retreat. With 5 mm of position uncertainty the detector certifies eight and raises no false alarms on the 16 passable starts. For every missed deadlock the script constructs a different formation with the same readings and a 20.1 s passage without retreat. This proves the 8/16 ceiling for these observations.
 
-**[What does pruning save?](evidence/pruning/)** Table III covers 48 starts, four methods and two run orders. Pruning raises first-trial successes from 27 to 39. On the 12 obstructed starts it saves an average of 0.304 s over Scan. Across all 48 starts the saving is 0.066 s. Plain, Scan and Prune commit identical reference controls for each start. The script verifies the bounds and controls and recomputes the table from recorded runs. It does not benchmark a fresh optimization or nonlinear simulation.
+**[What does pruning save?](evidence/pruning/)** Table III covers 48 starts, four methods and two run orders. Pruning raises first-trial successes from 27 to 39. On the 12 obstructed starts it saves an average of 0.304 s over Scan. Across all 48 starts the saving is 0.066 s. Plain, Scan and Prune commit identical reference controls for each start. The verification script recomputes the table from the archived records. The [live experiment](experiments/paired/) measures new solve times and flight outcomes.
 
 ## Reproduce the figures
 

@@ -89,8 +89,10 @@ come from the 2.5 ms integration. The six physical setbacks and fine arrival
 come from the 1.25 ms replay. The distance minima and tracking, speed and
 acceleration maxima span both meshes. The checker reapplies thresholds to
 these records. The recorded times, distances, setbacks and trial outcomes
-are inputs. The package does not rerun the optimizer, measure new timings or
-reintegrate the nonlinear plant.
+are inputs to this archive check. To optimize new plans, measure new timings
+and integrate the nonlinear plant, run `bash reproduce.sh --only paired` at
+the repository root. The [paired experiment](../../experiments/paired/)
+checks the new controls against these records after the timed runs finish.
 
 [`plans.npz`](plans.npz) stores numeric arrays only. The `inputs` axis order
 is start (S01_A, S01_B, …, S24_B), position set (true stop, measured stop,

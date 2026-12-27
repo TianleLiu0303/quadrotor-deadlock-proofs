@@ -1,0 +1,252 @@
+{
+  "steps": {
+    "archive_fig2": {
+      "ok": true,
+      "seconds": 0.078
+    },
+    "archive_identifiability": {
+      "ok": true,
+      "seconds": 3.869
+    },
+    "archive_pruning": {
+      "ok": true,
+      "seconds": 4.059
+    },
+    "archive_fig3": {
+      "ok": true,
+      "seconds": 1.077
+    },
+    "fig4": {
+      "ok": true,
+      "seconds": 15.935
+    },
+    "tracking": {
+      "ok": true,
+      "seconds": 38.817
+    },
+    "paired_run": {
+      "ok": true,
+      "seconds": 170.874
+    },
+    "paired_compare": {
+      "ok": true,
+      "seconds": 18.245
+    }
+  },
+  "fig4": {
+    "policies": {
+      "stagnation": {
+        "certified": 0,
+        "safe_finishes": 12
+      },
+      "pairs_and_four": {
+        "certified": 0,
+        "safe_finishes": 12
+      },
+      "through_six": {
+        "certified": 12,
+        "safe_finishes": 12
+      }
+    },
+    "paired_median_finish_saving_s": 0.4875,
+    "trial_count": 36,
+    "registry_sha256": "55f020f36dc0d22d71db7d0a66596ac2e993b2d2f7146fcaad31b4ffe9c8b806"
+  },
+  "tracking": {
+    "source_map_sha256": "176a12f052916e3ab9e576a82365c8c36b56dca213378a29268dc52199415d8e",
+    "max_tracking_error_mm": 1.1383474424071123,
+    "ok": true
+  },
+  "paired": {
+    "ok": true,
+    "quick": false,
+    "trial_count": 384,
+    "safe_finishes": 384,
+    "problems": [],
+    "metrics": {
+      "Plain": {
+        "safe": 96,
+        "first": 27,
+        "trials": 96,
+        "T12_s": 7.945208333333333,
+        "rounds12": 16.0,
+        "D_mm": 8.625048322964565,
+        "gap_mm": 3.4000979418169806,
+        "exchange_s": 3.10421875,
+        "arrival_s": 7.466718750000001,
+        "length_m": 22.458882426863948
+      },
+      "Scan": {
+        "safe": 96,
+        "first": 27,
+        "trials": 96,
+        "T12_s": 7.770625,
+        "rounds12": 12.0,
+        "D_mm": 8.554511448060136,
+        "gap_mm": 3.4000979418169806,
+        "exchange_s": 3.0433333333333334,
+        "arrival_s": 7.405963541666668,
+        "length_m": 22.457860639465377
+      },
+      "Prune": {
+        "safe": 96,
+        "first": 39,
+        "trials": 96,
+        "T12_s": 7.48,
+        "rounds12": 4.0,
+        "D_mm": 8.481374792321752,
+        "gap_mm": 3.4000979418169806,
+        "exchange_s": 2.9802083333333336,
+        "arrival_s": 7.342604166666667,
+        "length_m": 22.456715376049825
+      },
+      "Guide": {
+        "safe": 96,
+        "first": 39,
+        "trials": 96,
+        "T12_s": 7.47375,
+        "rounds12": 4.0,
+        "D_mm": 8.36554226387238,
+        "gap_mm": 3.28574669645746,
+        "exchange_s": 2.9757812500000003,
+        "arrival_s": 7.339375,
+        "length_m": 22.459917223132695
+      }
+    },
+    "matched": {
+      "Plain": {
+        "safe": 96,
+        "first": 27,
+        "trials": 96,
+        "T12_s": 8.008125000000001,
+        "rounds12": 16.0,
+        "D_mm": 8.670014290112393,
+        "gap_mm": 3.4000979418169806,
+        "exchange_s": 3.161197916666667,
+        "arrival_s": 7.524557291666667,
+        "length_m": 22.459794804067513
+      },
+      "Scan": {
+        "safe": 96,
+        "first": 27,
+        "trials": 96,
+        "T12_s": 7.842291666666667,
+        "rounds12": 12.0,
+        "D_mm": 8.60094831964656,
+        "gap_mm": 3.4000979418169806,
+        "exchange_s": 3.097994791666667,
+        "arrival_s": 7.461276041666667,
+        "length_m": 22.458842793329495
+      },
+      "Prune": {
+        "safe": 96,
+        "first": 39,
+        "trials": 96,
+        "T12_s": 7.538333333333334,
+        "rounds12": 4.0,
+        "D_mm": 8.526849168994461,
+        "gap_mm": 3.4000979418169806,
+        "exchange_s": 3.0324739583333336,
+        "arrival_s": 7.395416666666667,
+        "length_m": 22.457540129938916
+      },
+      "Guide": {
+        "safe": 96,
+        "first": 39,
+        "trials": 96,
+        "T12_s": 7.538437500000001,
+        "rounds12": 4.0,
+        "D_mm": 8.418437654200202,
+        "gap_mm": 3.28574669645746,
+        "exchange_s": 3.031171875,
+        "arrival_s": 7.395182291666667,
+        "length_m": 22.460843649526183
+      }
+    },
+    "environment": {
+      "arch": "x86_64",
+      "clarabel": "0.11.1",
+      "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "input_sha256": "0a5b29e312e7bb51700f0c16af5e21b610e705b732bdb030468a9f015041eb03",
+      "numpy": "2.4.3",
+      "python": "3.12.3",
+      "quick": false,
+      "scipy": "1.18.0",
+      "system": "Linux"
+    },
+    "checked_plans": 56,
+    "prune_savings": {
+      "fresh": {
+        "all_vs_Plain": {
+          "observations": 96,
+          "mean_s": 0.1241145833333334
+        },
+        "all_vs_Scan": {
+          "observations": 96,
+          "mean_s": 0.06335937499999993
+        },
+        "obstructed_vs_Plain": {
+          "observations": 24,
+          "mean_s": 0.46520833333333345
+        },
+        "obstructed_vs_Scan": {
+          "observations": 24,
+          "mean_s": 0.2906249999999998
+        }
+      },
+      "matched": {
+        "all_vs_Plain": {
+          "observations": 96,
+          "mean_s": 0.1291406250000001
+        },
+        "all_vs_Scan": {
+          "observations": 96,
+          "mean_s": 0.06585937499999998
+        },
+        "obstructed_vs_Plain": {
+          "observations": 24,
+          "mean_s": 0.46979166666666705
+        },
+        "obstructed_vs_Scan": {
+          "observations": 24,
+          "mean_s": 0.30395833333333333
+        }
+      }
+    },
+    "physical_cases": 12,
+    "positive_bounds": 15,
+    "comparison": {
+      "identical_controls": 384,
+      "same_ticks": 143,
+      "max_abs_difference": {
+        "accel_m_s2": 0.0,
+        "arrival_s": 0.0,
+        "d1_mm": 0.0,
+        "d2_mm": 0.0,
+        "d3_mm": 0.0,
+        "d4_mm": 0.0,
+        "d5_mm": 0.0,
+        "d6_mm": 0.0,
+        "exchange_s": 0.0,
+        "fine_arrival_s": 0.0,
+        "length_m": 0.0,
+        "pair_m": 0.0,
+        "speed_m_s": 0.0,
+        "track_mm": 0.0,
+        "wall_m": 0.0
+      },
+      "paper_table": {
+        "Plain": "27 8.67 3.40 3.161 7.525 8.008 22.460",
+        "Scan": "27 8.60 3.40 3.098 7.461 7.842 22.459",
+        "Prune": "39 8.53 3.40 3.032 7.395 7.538 22.458",
+        "Guide": "39 8.42 3.29 3.031 7.395 7.538 22.461"
+      },
+      "matched_table_equal": true
+    }
+  },
+  "slowest_compute_s": 0.9595099501311779,
+  "max_ticks": 13,
+  "min_pair_m": 0.27418059827537106,
+  "min_wall_m": 0.1038068007169061,
+  "max_track_mm": 1.0427090871781857
+}

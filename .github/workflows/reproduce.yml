@@ -1,0 +1,51 @@
+name: Reproduce CertDAR
+
+on:
+  workflow_dispatch:
+    inputs:
+      panel:
+        description: Select the live experiment size
+        type: choice
+        options: [quick, full]
+        required: true
+        default: quick
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run experiments
+        env:
+          PANEL: ${{ inputs.panel }}
+          PYTHON: python
+        run: |
+          if [[ "$PANEL" == "full" ]]; then
+            bash reproduce.sh --output build/check
+          else
+            bash reproduce.sh --quick --output build/check
+          fi
+      - name: Show flight results
+        if: always()
+        run: |
+          if test -f build/check/paired/results.md; then
+            cat build/check/paired/results.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: certdar-${{ inputs.panel }}
+          path: |
+            build/check/
+            !build/check/paired/native/
+          if-no-files-found: warn
+          retention-days: 7

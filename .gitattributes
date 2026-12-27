@@ -1,4 +1,7 @@
 experiments/six_aircraft/frozen.json text eol=lf
+experiments/paired/inputs.json text eol=lf
+experiments/paired/solver/*.cpp text eol=lf
+reproduce.sh text eol=lf
 evidence/identifiability/passages.json text eol=lf
 evidence/pruning/runs.csv text eol=lf
 *.npz binary

@@ -1,0 +1,56 @@
+{
+  "original": {
+    "1": {
+      "duration_s": 46.425000000000004,
+      "max_tracking_error_m": 0.0011382584676637346,
+      "rms_tracking_error_m": 0.0007248010079413998,
+      "minimum_pair_distance_m": 0.3032986260867573,
+      "minimum_planar_pair_distance_m": 0.3032982829450826,
+      "minimum_wall_distance_m": 0.1115882224419209,
+      "max_terminal_error_m": 0.0009302753540080634,
+      "max_terminal_speed_mps": 0.0019635305457781278,
+      "sampled_goals_reached": 4,
+      "clipped_rotor_commands": 0
+    },
+    "2": {
+      "duration_s": 46.425000000000004,
+      "max_tracking_error_m": 0.0011383474424071123,
+      "rms_tracking_error_m": 0.0007248105305326617,
+      "minimum_pair_distance_m": 0.30329862291289933,
+      "minimum_planar_pair_distance_m": 0.30329827977010615,
+      "minimum_wall_distance_m": 0.111586823315979,
+      "max_terminal_error_m": 0.0009302750027089648,
+      "max_terminal_speed_mps": 0.0019635458001796596,
+      "sampled_goals_reached": 4,
+      "clipped_rotor_commands": 0
+    },
+    "mesh_common_nodes_max_position_difference_m": 1.950328704685793e-08
+  },
+  "upper_out": {
+    "1": {
+      "duration_s": 46.5,
+      "max_tracking_error_m": 0.0011382584676637346,
+      "rms_tracking_error_m": 0.0007249434503057519,
+      "minimum_pair_distance_m": 0.3029414829621715,
+      "minimum_planar_pair_distance_m": 0.3029414307512233,
+      "minimum_wall_distance_m": 0.10524293457185702,
+      "max_terminal_error_m": 0.0009530961520033787,
+      "max_terminal_speed_mps": 0.0023161954725964915,
+      "sampled_goals_reached": 4,
+      "clipped_rotor_commands": 0
+    },
+    "2": {
+      "duration_s": 46.5,
+      "max_tracking_error_m": 0.0011383474424071123,
+      "rms_tracking_error_m": 0.0007249529019214338,
+      "minimum_pair_distance_m": 0.3029414821335451,
+      "minimum_planar_pair_distance_m": 0.30294142992204104,
+      "minimum_wall_distance_m": 0.10524293483833957,
+      "max_terminal_error_m": 0.0009530953635318341,
+      "max_terminal_speed_mps": 0.002316174475406084,
+      "sampled_goals_reached": 4,
+      "clipped_rotor_commands": 0
+    },
+    "mesh_common_nodes_max_position_difference_m": 1.950328704685793e-08
+  }
+}

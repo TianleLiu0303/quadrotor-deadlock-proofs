@@ -6,12 +6,47 @@ and its 8.5 s budget. All use a 75 ms time step. The geometric tests use a zero
 retreat allowance. One uses pair exchange and two-on-two packing, and the other
 also checks three-on-three packing. All use the same stagnation fallback.
 
-## Check the published results
+## Run the closed loop from the registered starts
 
-From the repository root, install the dependencies and run:
+From the repository root, install the dependencies and choose a fresh output
+directory. The first command after installation runs all three policies on
+`crowded_210_1`. The last runs all 12 layouts and 36 trials.
 
 ```sh
 python -m pip install -r requirements.txt
+python -m experiments.six_aircraft.rerun --output build/fig4-quick --quick
+python -m experiments.six_aircraft.rerun --output build/fig4
+```
+
+The [runner](rerun.py) builds the nominal motion from [frozen.json](frozen.json),
+executes the braking guard and detector, and searches for a verified recovery
+once the detector has fired and the aircraft have stopped. It writes a fresh
+`trace.npz` and `metrics.json` for each trial. It reads the archived metrics
+only after simulation, comparing the same layouts in each run.
+
+The full panel should give 0, 0 and 12 geometric certificates for
+`stagnation`, `pairs_and_four` and `through_six`, with 12 safe finishes each.
+The paired saving measures how much earlier `through_six` finishes than
+`pairs_and_four` on the same layout. The published median is **0.4875 s**
+across 12 layouts. The first layout alone has a recorded saving of 0.525 s.
+
+Preparation takes `ceil(solve_wall_s / 0.075)` hold ticks. The reported
+savings include these local holds and can vary with machine load. For the
+deterministic comparison, the runner removes only these holds from dispatch
+and finish times, excludes wall-clock measurements and compares floating
+point metrics within an absolute tolerance of 10⁻⁸. Brake and stagnation
+ticks remain in the comparison.
+
+`summary.json` contains the new rows, policy counts, paired savings in ticks,
+failures, and the comparison with the selected archived trials. An incomplete
+pair leaves the median unset. A failed trial or a mismatch in the deterministic
+metrics gives a nonzero exit status. A change in preparation time alone is allowed.
+
+## Check the published results
+
+To audit the archived trajectories, run this command from the repository root.
+
+```sh
 python -m experiments.six_aircraft.verify
 ```
 
@@ -33,19 +68,16 @@ checks equality of the reference controls for Plain, Scan and Prune.
 - [Recorded per-layout results](matched/matched.csv) give all 36 completions, safety bounds, timings and trajectory lengths. Each run in [matched](matched/) contains its own metrics and executed trajectory.
 - [Detector](../../certificates/straight_passage.py) and [supervisor](run_panel.py) implement the two geometric policies and fallback. [Recovery](strip_recovery.py) is shared by the three policies.
 
-## Run the simulator from the registered starts
+## Additional checks
 
-Use a fresh output directory. Run the 36 crowded approaches with:
+The lower-level simulator also writes `matched.csv`. Run it without
+`--skip-controls` to include the four forward-only control replays.
 
 ```sh
 python -m experiments.six_aircraft.run_panel experiments/six_aircraft/frozen.json figure4_rerun --skip-controls
 ```
 
-Omit `--skip-controls` to run the four forward-only control replays as well.
-The output directory contains new per-case traces, metrics, matched.csv and
-summary.json. A new run measures preparation on the local host and rounds it
-up to the next execution tick, so dispatch and finish times can change.
-Run the following to check the four-aircraft subsets at the 12 archived triggers:
+The following command checks the four-aircraft subsets at the 12 archived triggers.
 
 ```sh
 python -m experiments.six_aircraft.controls.check_matched_subsets experiments/six_aircraft/frozen.json experiments/six_aircraft/matched subset_checks.json
