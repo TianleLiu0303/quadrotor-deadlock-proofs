@@ -1,9 +1,33 @@
-# Geometric Deadlock Certificates and Verified Trajectory Recovery
+# CertDAR
 
-This repository accompanies *Geometric Deadlock Certificates and Verified
-Trajectory Recovery for Quadrotor Swarms*. It provides formal proofs and
-Python implementations of the certificate checks, continuous clearance
-verification, offset-passage search, and nonlinear tracking.
+*CertDAR: Certifying Necessary Retreat and Recovering Quadrotor Trajectories in Fixed-Altitude Corridors*
+
+Can every aircraft reach its goal without backing up? CertDAR uses geometric
+certificates to rule out retreat limits that no safe trajectory can meet.
+The planner then searches for a recovery and checks the resulting motion.
+
+[Lean proofs](GeneralPacking.lean) · [Verification log](verification.txt) · [Fig. 2 checker](verify_six_vs_four.py) · [Fig. 4 replay](experiments/six_aircraft/)
+
+### Why the sixth aircraft matters
+
+![Five aircraft pass without retreat. With all six present, one aircraft backs up to open a free row.](examples/five_vs_six.gif)
+
+In Fig. 2, removing **any one** aircraft allows the remaining five to pass
+without retreat. The left panel removes F₁. With all six present, at least
+one must retreat by more than **0.10d**, where *d* is the required separation.
+The right panel shows one feasible recovery with a retreat of 1.15d.
+The panels compare construction phases. They do not measure flight time.
+
+### Three planners on the same single-lane encounter
+
+![Synchronized simulated flights for CertDAR, PriDRAM+ and DLSC-GC with OSQP on the same map.](examples/fig3_single_lane.gif)
+
+Fig. 3 shows the only layout among the 18 in Table I that all three planners
+completed safely. On this layout CertDAR finished in 8.850 s, PriDRAM+ in
+16.650 s and DLSC-GC (OSQP) in 24.450 s. All rows share one simulation
+clock at 2.5× playback speed. The diamond marks the temporary berth.
+
+### Repository guide
 
 | Location | Contents |
 | --- | --- |
