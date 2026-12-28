@@ -135,7 +135,25 @@ lake build
 | [GeneralPacking.lean](GeneralPacking.lean) | `rankedBounds` bounds the transverse position of each rank. `firstAdvanceBlocked` covers opposing rows of equal size. |
 | [PortalTerminalCut.lean](PortalTerminalCut.lean) | `noCrossing` proves the separator obstruction for a continuous trajectory. |
 | [AxialExchangeCertificate.lean](AxialExchangeCertificate.lean) | `forcedRetreat` covers a pair on a straight axis. |
+| [RobustPacking.lean](RobustPacking.lean) | Lemma 1. Rank bounds and the measured-position obstruction for compatible starts. |
+| [HistoryPacking.lean](HistoryPacking.lean) | Lemma 2. Transported intervals, the fixed-bias limit and use of the resulting bound. |
+| [Staggered.lean](Staggered.lean) | Theorem 3. A separation chain excludes a face. The first-exit argument assumes a covering family of such exclusions. |
+| [Asymmetric.lean](Asymmetric.lean) | Progress boxes with unequal faces, compatible starts and a common reference. |
+| [Inflation.lean](Inflation.lean) | Corollary 2. Clearance under independent, constant translations. |
+| [InformationCeiling.lean](InformationCeiling.lean) | Remark 1. The largest sound alarm and the finite-sample ceiling. The [32-formation check](evidence/identifiability/) supplies the numerical witnesses. |
+| [FixedBias.lean](FixedBias.lean) | Position-error tubes, fixed-bias clearance and optional calibration conditions. |
+| [Recovery.lean](Recovery.lean) | Proposition 2 and Theorem 4. Residual witnesses after braking, consistent ordering and separation during staged recovery. |
+| [TurnTime.lean](TurnTime.lean) | Equation (11). Scalar displacement and time bounds under the stated speed and jerk hypotheses. |
 
-Lean checks the implications under explicit geometric and continuity hypotheses. The online detector must establish those hypotheses. The trajectory optimizer, braking implementation and flight simulations are checked separately.
+The project checks mathematical implications under explicit hypotheses.
+The detector must still establish these hypotheses for each map and formation.
+The implementation, numerical witnesses and flight simulations have separate checks.
+The build does not establish that the online optimizer always finds a trajectory.
 
-Run `lake env lean GeneralPacking.lean` or substitute any file in the table to inspect its axiom dependencies. The [verification log](verification.txt) reports only `propext`, `Classical.choice` and `Quot.sound` across 11 declarations. The [browser links](editor-links.json) include hashes of the LF-normalized source files and use the [Lean Web Editor](https://live.lean-lang.org/) with its current Mathlib version. Use the local Lake project to reproduce the pinned build.
+After building, run `lake env lean InformationCeiling.lean` to inspect the
+information bound, or substitute another module name. The [build record](verification.txt)
+lists source hashes and 82 axiom reports from the 14 modules imported by
+[DeadlockCertificates.lean](DeadlockCertificates.lean). Six reports use no axioms.
+The other 76 use only `propext`, `Classical.choice` and `Quot.sound`.
+The [browser links](editor-links.json) cover a subset of the sources and use
+the web editor's current Mathlib. Use the pinned Lake project for reproduction.

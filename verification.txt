@@ -1,11 +1,91 @@
 Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Mathlib v4.36.0, commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Standalone `lake build` with the pinned dependency cache: passed (2898 jobs).
 
-Lake check for RouteExchangeCertificate.lean
-'RouteExchangeCertificate.forcedRetreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Command: lake build
+Build completed successfully (2916 jobs).
+The build used cached packages. Lean reported import-style warnings.
+The counts below are printed declarations, not complete paper theorems.
+82 axiom reports: 6 with no axioms and 76 using only propext, Classical.choice and Quot.sound.
 
-Lake check for OnlinePacking.lean
+Source hashes (SHA-256, UTF-8 with LF line endings)
+8dd356a763c853d5ffefaea36d81aa38e9f5038193f186cc70f82b86a25a41db  Asymmetric.lean
+453a7a8b1eb0f787a5fe8e0ac49d1419127013957dcb9093d538fcfa07f9193a  AxialExchangeCertificate.lean
+71c9fe639146e2c4e80e0380376f4e493be3bb5f830967e9a0c792952c511ab1  DeadlockCertificates.lean
+8d115323a1a56927696e570d4e013220651b6cb60872920e3b3852de60460a14  FixedBias.lean
+87f9add8e8a904364ae66b5701e08b309f792d14887008922c587af69518bc82  GeneralPacking.lean
+6991750dbca2a89a18f6111ada1f02749dbcb3e25f02ec8dbed59871db075197  HistoryPacking.lean
+43e228446b8d402d1a7ec3b605c4f5c7a8298581dc392de7394b842e68bb29f5  Inflation.lean
+ecb11872ed9ef622c28c649d57309089d236ff17407706d88df725ced48319a7  InformationCeiling.lean
+30cdc5e6d8d74ddcb1ea0f12f38c3370f55bebeb11937d3aba4e903f8ee2c635  OnlinePacking.lean
+9cdbfe95830e914762bcb7a5f8b3de097fb55ee3d84af4665784f237f5dbcf93  PortalTerminalCut.lean
+d16f44753a1d4011bbc68941c29052565092b3db47277d9e18d156cee79d11b8  Recovery.lean
+1244b31a436aa19abe145ad2c80583ba0f91875105f70364a22b40cd207bdaf7  RobustPacking.lean
+59a1fa435088c81c8db54f0628183c7a816578e03f297b0d775df2924cd9eb5c  RouteExchangeCertificate.lean
+1d0caa54c6880aaed6e21d0666c68130cb09c4f0d87bafebc7cdefde0b873fa5  Staggered.lean
+d9f4465b6dcd71adef4cb53c3e2eb2045946898a7984645e39caa45344028364  TurnTime.lean
+
+Axiom reports from lake build, grouped by module
+
+Asymmetric.lean
+'Asymmetric.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asymmetric.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asymmetric.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Asymmetric.indistinguishable' does not depend on any axioms
+
+AxialExchangeCertificate.lean
+'AxialExchangeCertificate.forcedRetreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+FixedBias.lean
+'FixedBias.rawFiveMmCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBias.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBias.necessaryRawFiveMm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBias.calibrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBias.tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBias.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBias.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBias.verifiedSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBias.phaseCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBias.axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FixedBias.necessaryAfterCalibration' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+GeneralPacking.lean
+'GeneralPacking.rankedBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeneralPacking.firstAdvanceBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+HistoryPacking.lean
+'HistoryPacking.transportSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPacking.History.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPacking.History.latest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPacking.History.narrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPacking.History.midpointBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPacking.History.fixedInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPacking.History.constantBiasAligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPacking.History.constantBiasWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPacking.jointCovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPacking.jointBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistoryPacking.necessaryFromHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Inflation.lean
+'Inflation.one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inflation.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inflation.wall_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inflation.trajectory_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Inflation.axial_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+InformationCeiling.lean
+'InformationCeiling.sound_max' does not depend on any axioms
+'InformationCeiling.dominated' does not depend on any axioms
+'InformationCeiling.sharp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationCeiling.refinement' does not depend on any axioms
+'InformationCeiling.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationCeiling.ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationCeiling.attainment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationCeiling.count_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationCeiling.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationCeiling.branch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InformationCeiling.branch_hits' does not depend on any axioms
+
+OnlinePacking.lean
 'OnlinePacking.firstBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OnlinePacking.rankRemains' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OnlinePacking.orderedSideGap' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -13,22 +93,45 @@ Lake check for OnlinePacking.lean
 'OnlinePacking.noExit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'OnlinePacking.fourAircraftBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Lake check for GeneralPacking.lean
-'GeneralPacking.rankedBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
-'GeneralPacking.firstAdvanceBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
-The six-aircraft certificate's strict numerical inequality also passes in Lean.
-
-Exact-arithmetic path check with Python (`python verify_six_vs_four.py`)
-All 15 four-aircraft subsets have nonretreating paths. The six-aircraft recovery has one retreater (23/20 d). The minimum squared pair distance is 2601/2500 d^2 for both sets of checks.
-
-Lake check for PortalTerminalCut.lean
+PortalTerminalCut.lean
 'PortalTerminalCut.noCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Lake check for AxialExchangeCertificate.lean
-'AxialExchangeCertificate.forcedRetreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+Recovery.lean
+'CertDAR.stretchGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.stretchFits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.sortedStretch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.retreatDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.commonTieOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.orderedGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.relaxedStages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.expandedPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.residualWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.brakeForward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.corridor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.oneGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.gapMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CertDAR.fiveStages' depends on axioms: [propext, Classical.choice, Quot.sound]
 
-Lean Web Editor links (mathlib-stable)
-Project metadata reported v4.36.0 with Mathlib at the time of checking.
-Decoding all three URL fragments with the editor's LZ-String format recovered the matching source files after LF normalization.
-The three hyperlink annotations in a compiled LaTeX test document matched those URL targets byte for byte.
-A synthetic WebSocket request received HTTP 403 in the test environment. Kernel verification was run locally with the pinned toolchain above.
+RobustPacking.lean
+'RobustPacking.ranked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustPacking.robustBlocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RobustPacking.necessaryRetreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+RouteExchangeCertificate.lean
+'RouteExchangeCertificate.forcedRetreat' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Staggered.lean
+'Staggered.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staggered.chain_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staggered.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staggered.chain_from_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Staggered.ambiguous' does not depend on any axioms
+
+TurnTime.lean
+'TurnTime.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TurnTime.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TurnTime.duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TurnTime.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TurnTime.group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TurnTime.piecewise' depends on axioms: [propext, Classical.choice, Quot.sound]

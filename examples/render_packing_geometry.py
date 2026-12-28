@@ -10,7 +10,7 @@ import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Circle, Rectangle
 
 
 FIGURES = Path(__file__).resolve().parent
@@ -34,6 +34,14 @@ def initial_positions(ax, source, agents):
     ax.axis("off")
     for y in (0, width):
         ax.plot((-1.55, 2.65), (y, y), color=RULE, linewidth=.65)
+    if (0, 0) not in agents:
+        vacancy = (float(source.STARTS[0]), float(source.LANES[0]))
+        ax.add_patch(Circle(vacancy, radius=.145, edgecolor="#717f86",
+                            facecolor="white", linewidth=.8,
+                            linestyle=(0, (1.5, 1.05)), clip_on=False, zorder=4))
+        ax.annotate(r"$F_1$ removed", vacancy, xytext=(-5, 4.2),
+                    textcoords="offset points", va="center", ha="right",
+                    color="#495860", fontsize=6.9, zorder=5)
     for direction, rank in agents:
         x = float(source.STARTS[direction])
         y = float(source.LANES[rank])
